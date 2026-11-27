@@ -1,33 +1,38 @@
 # Driving in Costa Rica
 
-A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
+Prototipo hecho con [LibGDX](https://libgdx.com/) y Java.
 
-This project was generated with a template including simple application launchers and an `ApplicationAdapter` extension that draws libGDX logo.
+## Cómo jugar
 
-## Platforms
+Sobrevive la hora pico. Escucha de qué lado se acerca una moto, mantén la tecla para mirar ese espejo y toca la bocina cuando la moto aparezca. Mirar a los lados desvía el auto hacia la orilla; mirar al frente permite enderezarlo. Ganas si llegas de las 5:00 a las 7:00 p. m.
 
-- `core`: Main module with the application logic shared by all platforms.
-- `lwjgl3`: Primary desktop platform using LWJGL3; was called 'desktop' in older docs.
+- **Mantén A o ←:** mira el espejo izquierdo.
+- **Mantén D o →:** mira el espejo derecho.
+- **Suelta la tecla:** vuelve a mirar al frente.
+- **Espacio:** toca la bocina una vez.
+- **R:** vuelve a empezar.
+- **Tab:** cambia entre Fácil y Experto y reinicia la partida.
+- **F1:** muestra el panel de depuración.
+- **F2 / F3:** aumenta o reduce el enfriamiento de la bocina para ajustar la dificultad.
 
-## Gradle
+## Organización del código
 
-This project uses [Gradle](https://gradle.org/) to manage dependencies.
-The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
-Useful Gradle tasks and flags:
+- `modelo`: contiene las reglas de la partida, las motos, la bocina, el desvío y la configuración.
+- `vista`: dibuja la cabina y reproduce los sonidos.
+- `controlador`: lee el teclado y conecta el modelo con las vistas.
+- `assets/configuracion/niveles.json`: contiene los valores de Fácil y Experto.
+- `assets/sonidos/`: contiene los sonidos temporales del prototipo.
 
-- `--continue`: when using this flag, errors will not stop the tasks from running.
-- `--daemon`: thanks to this flag, Gradle daemon will be used to run chosen tasks.
-- `--offline`: when using this flag, cached dependency archives will be used.
-- `--refresh-dependencies`: this flag forces validation of all dependencies. Useful for snapshot versions.
-- `build`: builds sources and archives of every project.
-- `cleanEclipse`: removes Eclipse project data.
-- `cleanIdea`: removes IntelliJ project data.
-- `clean`: removes `build` folders, which store compiled classes and built archives.
-- `eclipse`: generates Eclipse project data.
-- `idea`: generates IntelliJ project data.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
-- `lwjgl3:run`: starts the application.
-- `test`: runs unit tests (if any).
+Los parámetros están centralizados en el archivo JSON para poder probar cambios sin buscarlos por todo el código.
 
-Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
-For example, `core:clean` removes `build` folder only from the `core` project.
+Para entender las clases, los métodos y los conceptos de Java/LibGDX, consulta [GUIA_PARA_APRENDER.md](GUIA_PARA_APRENDER.md).
+
+## Cómo ejecutar
+
+Desde PowerShell, abre la carpeta del proyecto y ejecuta:
+
+```powershell
+.\gradlew.bat lwjgl3:run
+```
+
+La primera ejecución puede tardar mientras Gradle descarga las dependencias.

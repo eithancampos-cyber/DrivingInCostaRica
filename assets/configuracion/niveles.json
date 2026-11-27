@@ -1,0 +1,30 @@
+{
+  "facil": {
+    "nombre": "Fácil",
+    "intervaloMotoMin": 10.0,
+    "intervaloMotoMax": 15.0,
+    "duracionAviso": 3.0,
+    "duracionVentana": 3.0,
+    "enfriamientoBocina": 1.5,
+    "pitidosParaSobrecalentar": 4,
+    "ventanaSobrecalentamiento": 8.0,
+    "bloqueoSobrecalentamiento": 3.0,
+    "tiempoHastaOrilla": 4.0,
+    "tiempoParaEnderezar": 6.0,
+    "duracionPartida": 180.0
+  },
+  "experto": {
+    "nombre": "Experto",
+    "intervaloMotoMin": 5.0,
+    "intervaloMotoMax": 8.0,
+    "duracionAviso": 2.0,
+    "duracionVentana": 1.5,
+    "enfriamientoBocina": 3.0,
+    "pitidosParaSobrecalentar": 3,
+    "ventanaSobrecalentamiento": 10.0,
+    "bloqueoSobrecalentamiento": 6.0,
+    "tiempoHastaOrilla": 2.5,
+    "tiempoParaEnderezar": 5.0,
+    "duracionPartida": 300.0
+  }
+}
